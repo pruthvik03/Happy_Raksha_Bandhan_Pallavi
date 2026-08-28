@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Happy Raksha Bandhan 🎗️ | A Surprise For My Sister</title>
+<meta name="description" content="A cute, interactive Raksha Bandhan surprise website made for my sister." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Top progress bar showing overall journey through the surprise -->
+<div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+<main id="app">
+
+  <!-- ============ SCREEN 1 — WELCOME ============ -->
+  <section class="screen active" id="screen1" data-screen="1">
+    <div class="floaties" id="floaties1"></div>
+    <div class="content-wrap">
+      <p class="eyebrow">🎗️ For My Favourite Person PALLAVI</p>
+      <h1 class="heading heading-xl">Happy Raksha Bandhan <span class="heart-pop">❤️</span></h1>
+      <p class="subheading">A little something made just for you.</p>
+
+      <div class="hero-rakhi" aria-hidden="true">
+        <span class="deco-flower df1">✿</span>
+        <span class="deco-flower df2">❀</span>
+        <span class="deco-flower df3">✿</span>
+        <div class="rakhi-icon hero" style="--hue:24"></div>
+      </div>
+
+      <button class="btn btn-primary" id="startBtn">Start the surprise ✨</button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 2 — SIBLING QUIZ ============ -->
+  <section class="screen" id="screen2" data-screen="2">
+    <div class="floaties" id="floaties2"></div>
+    <div class="content-wrap">
+      <p class="eyebrow">Game Time</p>
+      <h2 class="heading letter-heading">Dear my cute sister,</h2>
+      <p class="letter-signature">— Your brother Pruthvik</p>
+
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+        <span class="quiz-progress-label"><span id="quizCurrent">1</span> / <span id="quizTotal">5</span></span>
+      </div>
+
+      <div class="quiz-card" id="quizCard">
+        <p class="quiz-question" id="quizQuestion">Loading question...</p>
+        <div class="quiz-options">
+          <button class="quiz-btn" data-choice="me" id="quizMeBtn">Me 😎</button>
+          <button class="quiz-btn" data-choice="you" id="quizYouBtn">You 😂</button>
+        </div>
+      </div>
+
+      <div class="quiz-complete hidden" id="quizComplete">
+        <div class="complete-emoji">🎉</div>
+        <h3>You know us so well!</h3>
+        <p>Let's dive into some memories...</p>
+        <button class="btn btn-primary" id="quizContinueBtn">Continue →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 3 — MEMORIES ============ -->
+  <section class="screen" id="screen3" data-screen="3">
+    <div class="floaties" id="floaties3"></div>
+    <div class="content-wrap">
+      <h2 class="heading">Us, in little pieces</h2>
+      <p class="small-text">Tap the arrows to flip through our moments</p>
+
+      <div class="scrapbook">
+        <div class="memory-card" id="memoryCard">
+          <span class="tape tape-left" aria-hidden="true"></span>
+          <span class="tape tape-right" aria-hidden="true"></span>
+          <span class="sticker-flower" aria-hidden="true">✿</span>
+          <div class="photo-frame">
+            <img id="memoryImg" src="images/memory-1.jpg" alt="A memory with my sister">
+            <div class="photo-fallback">
+              <span class="fallback-icon">📷</span>
+              <span>Add your photo here</span>
+              <small id="memoryFileHint">images/memory-1.jpg</small>
+            </div>
+          </div>
+          <p class="memory-caption" id="memoryCaption">Loading caption...</p>
+        </div>
+      </div>
+
+      <div class="memory-nav">
+        <button class="nav-arrow" id="memoryPrev" aria-label="Previous memory">‹</button>
+        <div class="memory-dots" id="memoryDots"></div>
+        <button class="nav-arrow" id="memoryNext" aria-label="Next memory">›</button>
+      </div>
+
+      <button class="btn btn-primary" id="toGame1Btn">Let's play a game →</button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 4 — MATCHING RAKHI GAME ============ -->
+  <section class="screen" id="screen4" data-screen="4">
+    <div class="floaties" id="floaties4"></div>
+    <div class="content-wrap">
+      <h2 class="heading">Match Them Up</h2>
+      <p class="small-text">Find the matching rakhis.</p>
+
+      <div class="match-grid" id="matchGrid"></div>
+
+      <div class="match-complete hidden" id="matchComplete">
+        <h3>You did it! 🥰</h3>
+        <button class="btn btn-primary" id="toGame2Btn">One last thing →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 5 — FIND THE REAL RAKHI ============ -->
+  <section class="screen theme-dark" id="screen5" data-screen="5">
+    <div class="floaties" id="floaties5"></div>
+    <div class="content-wrap">
+      <h2 class="heading heading-light">One of these rakhis is yours</h2>
+      <p class="small-text small-text-light">Only one is the real one. Keep tapping.</p>
+
+      <div class="rakhi-grid" id="rakhiGrid"></div>
+      <p class="toast hidden" id="rakhiToast"></p>
+
+      <div class="rakhi-found hidden" id="rakhiFound">
+        <h3>You found it! ❤️</h3>
+        <p>Now there's something I want to tell you...</p>
+        <button class="btn btn-primary" id="toLetterBtn">Read this 💌</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 6 — FINAL LETTER ============ -->
+  <section class="screen theme-dark" id="screen6" data-screen="6">
+    <div class="floaties" id="floaties6"></div>
+    <div class="content-wrap">
+
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the letter">
+        <div class="envelope-body">
+          <div class="envelope-flap"></div>
+          <div class="envelope-seal">🎗️</div>
+        </div>
+        <p class="envelope-hint">Tap to open</p>
+      </div>
+
+      <article class="letter-paper hidden" id="letterPaper">
+        <span class="letter-rakhi rakhi-icon" style="--hue:24" aria-hidden="true"></span>
+        <h2 class="heading letter-heading">Dear Pallavi ❤️,</h2>
+
+<div class="letter-body">
+
+<p>
+I know we haven't met in person yet, but somehow you've become an important part of my life. It's funny how a simple connection through a friend turned into a bond that means so much to me.
+</p>
+
+<p>
+Even though we've never sat together, travelled together, or shared childhood memories, we've shared countless chats, phone calls, and reels that made us laugh. Sometimes a good bond isn't measured by how long you've known someone, but by how comfortable and happy they make you feel.
+</p>
+
+<p>
+Thank you for being the kind of sister who listens, cares, and always finds a way to make conversations interesting. Whether it's a random text, a late-night call, or just sending reels to each other, every little moment means a lot to me.
+</p>
+
+<p>
+Distance may keep us apart, but it can never stop a genuine bond. I may not have tied a Rakhi on my wrist from you in person, but the respect, care, and affection I have for you will always remain the same.
+</p>
+
+<p>
+I hope you always stay happy, keep smiling, and achieve everything you dream of. No matter where life takes us, you'll always have a brother cheering for you.
+</p>
+
+<p class="letter-final-line">
+Happy Raksha Bandhan, Pallavi ❤️
+</p>
+
+<p class="letter-signature">
+— Your brother Pruthvik
+</p>
+
+</div>
+      </article>
+
+      <div class="final-celebration hidden" id="finalCelebration">
+        <button class="btn btn-primary" id="startBtn">
+    Start the surprise ✨
+</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
